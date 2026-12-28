@@ -1,0 +1,63 @@
+{
+  "name": "cost-optimizer",
+  "version": "0.1.0",
+  "description": "Cost figures, model advice and a local prompt check from your cost-optimizer account. Its skills only propose: they do not change a model, a budget or a plan.",
+  "author": {
+    "name": "Spin State Labs"
+  },
+  "homepage": "https://cost-optimizer.force-field.ai",
+  "license": "MIT",
+  "keywords": [
+    "cost",
+    "usage",
+    "tokens",
+    "model-selection",
+    "finops"
+  ],
+  "privacyPolicyUrl": "https://cost-optimizer.force-field.ai/privacy",
+  "mcpServers": {
+    "cost-optimizer": {
+      "type": "http",
+      "url": "${user_config.server_url}/mcp"
+    }
+  },
+  "hooks": "./claude/hooks.json",
+  "skills": [
+    "./claude/skills"
+  ],
+  "userConfig": {
+    "server_url": {
+      "type": "string",
+      "title": "cost-optimizer server URL",
+      "description": "The https address of the cost-optimizer service, without a trailing slash. Leave the default unless you were given another.",
+      "required": false,
+      "default": "https://cost-optimizer.force-field.ai"
+    },
+    "api_key": {
+      "type": "string",
+      "title": "cost-optimizer API key (optional)",
+      "description": "Optional, for CI and scripts. Signing in is the default: in Claude Code open /mcp and sign in to the cost-optimizer server, and run co_auth.py login for the sync scripts. A key starts with co_live_; if set, the scripts use it instead of the sign-in.",
+      "sensitive": true,
+      "required": false
+    },
+    "sync_enabled": {
+      "type": "boolean",
+      "title": "Sync usage metadata when a session ends",
+      "description": "Off by default. When on, token counts, model ids, hours and a locally hashed session key are sent at session end, with the names of the AI providers (OpenAI, Hugging Face, Google Gemini) whose key variables are set on this computer \u2014 never a key. Message content, paths and project names are never sent. Run /cost-optimizer:sync and /cost-optimizer:providers first to see the exact payload.",
+      "default": false
+    },
+    "send_client": {
+      "type": "boolean",
+      "title": "Send a client code with each session (chargeback by client)",
+      "description": "Off by default. When on, the sync also sends one client code per session: a code you chose (never a client's name), from the COST_OPTIMIZER_CLIENT variable, a .cost-tag file in the session's folder or above it, or the default client below. The folder itself is never sent. Run /cost-optimizer:sync to see it in the payload first.",
+      "default": false
+    },
+    "default_client": {
+      "type": "string",
+      "title": "Default client code",
+      "description": "Used when client tagging is on and no other source names a client: 1 to 60 characters of A-Z, a-z, 0-9, _ and -. Leave empty for none (the session is unallocated).",
+      "required": false,
+      "default": ""
+    }
+  }
+}

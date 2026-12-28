@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "name": "cost-optimizer",
+  "displayName": "Cost Optimizer",
+  "version": "0.1.0",
+  "description": "Cost figures, model advice and a local prompt check from your cost-optimizer account. Its skills only propose: they do not change a model, a budget or a plan.",
+  "compat": {
+    "source": "native",
+    "manifestDir": ".muse-plugin"
+  },
+  "capabilities": {
+    "skills": [
+      {
+        "id": "setup",
+        "path": "skills/setup/SKILL.md"
+      },
+      {
+        "id": "cost",
+        "path": "skills/cost/SKILL.md"
+      },
+      {
+        "id": "advise",
+        "path": "skills/advise/SKILL.md"
+      },
+      {
+        "id": "prompt-check",
+        "path": "skills/prompt-check/SKILL.md"
+      },
+      {
+        "id": "providers",
+        "path": "skills/providers/SKILL.md"
+      }
+    ],
+    "commands": [],
+    "hooks": [],
+    "mcpServers": [],
+    "reminders": []
+  }
+}

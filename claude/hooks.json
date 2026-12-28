@@ -1,0 +1,21 @@
+{
+  "description": "At session end, only when the sync setting is on: send usage metadata (numbers only) and the names of the AI providers whose key variables are set (never a key).",
+  "hooks": {
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/scripts/usage_sync.py\" --hook || python \"${CLAUDE_PLUGIN_ROOT}/scripts/usage_sync.py\" --hook",
+            "timeout": 30
+          },
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/scripts/providers_sync.py\" --hook || python \"${CLAUDE_PLUGIN_ROOT}/scripts/providers_sync.py\" --hook",
+            "timeout": 30
+          }
+        ]
+      }
+    ]
+  }
+}

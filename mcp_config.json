@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "cost-optimizer": {
+      "serverUrl": "https://cost-optimizer.force-field.ai/mcp"
+    }
+  }
+}
