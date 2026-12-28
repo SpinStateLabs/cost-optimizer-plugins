@@ -17,6 +17,9 @@ organisation API upload), not this tool.
 2. One session, Claude Code only: get its key with `python3 "SCRIPTS/usage_sync.py" --key-for <transcript path>` (prints
    16 hex characters, sends nothing), then call `costline` with that `source_key`.
 3. If the answer says no usage is stored, say so.
+4. If no tool has a name that ends in `cost_summary` (it can have a prefix, or need loading first), or it answers 401, the
+   server is not signed in or not connected: say so, point to the `setup` skill, and stop. Do not look for the figures
+   anywhere else.
 
 ## Find the scripts
 The scripts are in the plugin's `scripts/` folder: from the folder that holds this `SKILL.md`, that is `../../scripts/`.

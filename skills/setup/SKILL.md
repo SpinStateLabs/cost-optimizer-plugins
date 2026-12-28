@@ -25,7 +25,7 @@ Tell the person the line for the tool they are using. Menu wording varies by ver
 | Grok Build | Grok opens the browser when the server asks for sign-in |
 | Kimi Code | `/mcp-config login cost-optimizer` |
 | OpenCode | `opencode mcp auth cost-optimizer` |
-| Pi | `/mcp`, or `pi mcp login cost-optimizer` |
+| Pi | inside Pi: `/mcp`, or `/mcp login cost-optimizer` (the shell command `pi mcp login` does not see plugin servers) |
 | Qwen Code | `/mcp auth cost-optimizer` |
 | Hermes Agent | `hermes mcp login` with the server name that `hermes mcp list` shows |
 | Antigravity | sign in from its MCP server list. Whether our server accepts Antigravity's sign-in address is not verified; if it fails, say so |
@@ -58,5 +58,8 @@ account suspended), quote it as returned.
 ## Switching accounts
 Clear the sign-in of `cost-optimizer` in the tool and sign in again; for the scripts run `co_auth.py logout` then
 `co_auth.py login`. `account_status` shows which account is in use.
+
+Signing out in a tool may only delete its local copy (Pi does). To end the access itself, the person revokes the app on
+their cost-optimizer account page: API keys, Connected apps.
 
 Never ask the person to paste a key or token into the chat. Never print `~/.cost-optimizer/auth.json`.

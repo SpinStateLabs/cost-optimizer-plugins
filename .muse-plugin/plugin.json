@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "name": "cost-optimizer",
   "displayName": "Cost Optimizer",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Cost figures, model advice and a local prompt check from your cost-optimizer account. Its skills only propose: they do not change a model, a budget or a plan.",
   "compat": {
     "source": "native",

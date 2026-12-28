@@ -14,7 +14,7 @@ tool's usage is not recorded: you get sign-in, rate cards, model advice, the pro
 figures already stored in your account.
 
 Everything outside Claude Code is built from each tool's documentation and source. Most install commands below were
-tried on the real tool, not all. Sign-in has not been tested on any of these tools yet.
+tried on the real tool, not all. Outside Claude Code, sign-in has been tested in Pi only.
 
 ## Install
 
@@ -77,6 +77,13 @@ Windows without Git Bash, Claude Code runs hooks in PowerShell, where this comma
 
 The scripts need Python 3.9 or later, standard library only. They refuse redirects, and refuse plain `http` except to
 `localhost`.
+
+## Changes
+
+**0.1.1** (28 December 2026)
+- Fixed: the `setup` skill named a sign-in command for Pi that does not work. In Pi, use `/mcp login cost-optimizer`.
+- The `cost` skill now stops and points to `setup` when you are not signed in.
+- The `setup` skill now says how to end a tool's access: signing out in the tool may not be enough.
 
 ## Licence
 MIT. The service has its own terms and plans.
