@@ -22,7 +22,7 @@ tried on the real tool, not all. Sign-in has not been tested on any of these too
 |---|---|
 | Claude Code | `claude plugin marketplace add SpinStateLabs/cost-optimizer-plugins`, then `claude plugin install cost-optimizer@spinstate-cost-optimizer` |
 | Codex CLI and app | `codex plugin marketplace add SpinStateLabs/cost-optimizer-plugins`, then `codex plugin add cost-optimizer@spinstate-cost-optimizer` |
-| Cursor | copy the repository to `~/.cursor/plugins/local/cost-optimizer`, then reload the window |
+| Cursor | copy the repository to `~/.cursor/plugins/local/cost-optimizer`, then reload the window. See also below |
 | Devin CLI | `devin plugins install SpinStateLabs/cost-optimizer-plugins` |
 | Factory Droid | `droid plugin marketplace add SpinStateLabs/cost-optimizer-plugins`, then `droid plugin install cost-optimizer@spinstate-cost-optimizer` |
 | Gemini CLI | `gemini extensions install https://github.com/SpinStateLabs/cost-optimizer-plugins` |
@@ -37,6 +37,9 @@ tried on the real tool, not all. Sign-in has not been tested on any of these too
 | Muse | `muse plugins marketplace add spinstate SpinStateLabs/cost-optimizer-plugins`, `muse plugins install cost-optimizer@spinstate`, `muse plugins approve cost-optimizer` |
 
 `SpinStateLabs/cost-optimizer-plugins` is this repository. Then ask your agent to run the `setup` skill.
+
+**Without an account, in Cursor:** `plugins/cursor-local` is a separate, free plugin, Cost Optimizer Local. It works out costs
+from a price list inside the plugin and uses no network. It is the only plugin this repository lists for Cursor's marketplace.
 
 ## Sign in
 Each tool signs in to the MCP server `https://cost-optimizer.force-field.ai/mcp` with OAuth; no key is in this package.

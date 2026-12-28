@@ -5,9 +5,9 @@
   },
   "plugins": [
     {
-      "name": "cost-optimizer",
-      "source": "./",
-      "description": "Cost figures, model advice and a local prompt check from your cost-optimizer account. Its skills only propose: they do not change a model, a budget or a plan."
+      "name": "cost-optimizer-local",
+      "source": "./plugins/cursor-local",
+      "description": "Cost of a number of tokens at published list prices, a price comparison between models, and a prompt check. Works from a price list inside the plugin: no account, no network, free."
     }
   ]
 }
