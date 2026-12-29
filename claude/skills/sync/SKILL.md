@@ -17,7 +17,7 @@ This skill is for Claude Code only: it reads Claude Code's session logs. Run wit
    python3 "${CLAUDE_PLUGIN_ROOT}/scripts/usage_sync.py" --dry-run --all --since-days 7
    ```
 
-   Show the user the number of sessions and rows and two sample rows. Point out what is absent: no content, no paths, no project names.
+   Show the user the number of sessions and rows and two sample rows. Point out what is absent: no content, no paths, no project names. A model whose name is not a public Claude or GPT name shows as `unknown`.
 2. Only when the user says to send it:
 
    ```bash

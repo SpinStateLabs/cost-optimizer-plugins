@@ -15,7 +15,7 @@ WHAT IT SENDS, per (UTC day, model, workspace, service tier, context window, spe
 a workspace key, the four labels and six integers (uncached input, 5m and 1h cache writes, cache reads, output, web
 searches). The workspace key is 'default' for the default workspace, else 'w_' + sha256(<salt>:workspace:<id>)[:12] with the
 salt usage_sync.py keeps on this machine. Never sent: the Admin key, a workspace id or name, an API key id, an account id.
-A model id with characters outside [A-Za-z0-9._:[]/@-], and a missing label, are sent as "unknown".
+A model id that is not a public model name (usage_sync.py, PUBLIC_MODEL), and a missing label, are sent as "unknown".
 
     --dry-run           print the exact JSON that would be sent, send nothing (start here)
     --since-days N      UTC days back from today, today included (default 7, at most 400)
@@ -145,8 +145,7 @@ def rows_for(buckets: list[dict], salt: str) -> list[dict]:
                       "web_search_requests": _n(stu.get("web_search_requests"), required=False)}
             if not any(counts.values()):
                 continue
-            model = r.get("model")
-            model = model if isinstance(model, str) and usage_sync.MODEL_OK.fullmatch(model) else "unknown"
+            model = usage_sync._model(r.get("model"))
             labels = {f: (r.get(f) if r.get(f) in allowed else "unknown") for f, allowed in LABELS.items()}
             ws = r.get("workspace_id")
             key = (day, model, workspace_key(salt, ws if isinstance(ws, str) and ws else None), *labels.values())

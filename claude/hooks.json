@@ -1,5 +1,5 @@
 {
-  "description": "At session end, only when the sync setting is on: send usage metadata (numbers only) and the names of the AI providers whose key variables are set (never a key).",
+  "description": "At session end, only when the sync setting is on: send usage metadata (token counts, hours, public model names and a hashed session key, plus your client code if you turned that on; never message content or a path) and the names of the AI providers whose key variables are set (never a key).",
   "hooks": {
     "SessionEnd": [
       {

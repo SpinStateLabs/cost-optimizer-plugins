@@ -66,19 +66,31 @@ Windows without Git Bash, Claude Code runs hooks in PowerShell, where this comma
 - **Sign-in:** a client registration named "cost-optimizer plugin". No host name.
 - **Usage sync (Claude Code only, off by default):** per session, UTC hour and model: a 16-character session key hashed
   with a salt that stays on your machine (`~/.cost-optimizer/salt`; do not delete it, or sessions count again; if you ran the
-  earlier version both by hand and at session end, sessions sent then can count twice once), the hour, the model id and seven integers. `scripts/usage_sync.py --dry-run
-  --all` prints the exact payload and sends nothing. Message content, paths, folder and project names are never in it.
+  earlier version both by hand and at session end, sessions sent then can count twice once), the hour, the model id and
+  seven integers. The model id is sent only when it is a public Claude or GPT model name; any other name (a file path, a
+  deployment, a fine-tuned or custom model) is sent as `unknown`. `scripts/usage_sync.py --dry-run --all` prints the
+  exact payload and sends nothing. Message content, paths, folder and project names are never in it.
 - **Client code (Claude Code only, off by default):** one code you chose per session (never a client's name), from
   `COST_OPTIMIZER_CLIENT`, a `.cost-tag` file in the session's folder or above it, or your default client setting.
 - **Organisation API usage (Claude Code `sync` skill; Team and Enterprise, owner or admin):**
   `scripts/api_usage_sync.py` reads your Anthropic usage report from `api.anthropic.com` with your own
-  `ANTHROPIC_ADMIN_KEY`, and sends counts per day, model, hashed workspace and four labels to cost-optimizer. The Admin
-  key is sent to `api.anthropic.com` only.
+  `ANTHROPIC_ADMIN_KEY`, and sends counts per day, model (by the same rule), hashed workspace and four labels to
+  cost-optimizer. The Admin key is sent to `api.anthropic.com` only.
 
 The scripts need Python 3.9 or later, standard library only. They refuse redirects, and refuse plain `http` except to
 `localhost`.
 
 ## Changes
+
+**0.1.2**
+- Fixed a privacy fault in usage sync (off by default) and the organisation report. Versions 0.1.0 and 0.1.1 sent a model's
+  name as it stood, up to 80 characters. If you use a model whose name holds a file path, an e-mail address or another
+  private name, that text was sent, though this page said paths and names never are. Now only public Claude and GPT model
+  names are sent, and any other name is sent as `unknown`.
+- The service keeps a model's name only when its price list has it. For any other name it keeps a short code made from the
+  name, not the name.
+- A model that is not Claude or GPT now shows as `unknown`, without a price. If you send sessions again that had one, their
+  tokens can count twice once, under the old entry and under `unknown`.
 
 **0.1.1** (28 December 2026)
 - Fixed: the `setup` skill named a sign-in command for Pi that does not work. In Pi, use `/mcp login cost-optimizer`.

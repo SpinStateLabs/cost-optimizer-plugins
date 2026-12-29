@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """usage_sync.py — turn Claude Code transcripts into usage-only rows and send them to your cost-optimizer account.
 
-Standard library only; this one file is everything the plugin runs on your machine. Read it: it is short on purpose.
+Standard library only. This file is the whole usage sync; the sign-in is co_auth.py. Read them: they are short on purpose.
 
 WHAT IT READS from a transcript line: message.usage (token counts), message.model, message.id, timestamp. Nothing else.
 It never reads message content, tool input or output, file paths inside messages, or your prompts.
@@ -10,7 +10,8 @@ WHAT IT SENDS, per (session, UTC hour, model): a 16-hex session key, the hour, t
   * The session key is sha256(<salt>:<session id>)[:16]. The salt is 32 random bytes created on this machine
     (<data dir>/salt, mode 0600) and never sent, so the service cannot recover a session id from a key.
   * No project name, folder name, working directory, file name, branch, user name or host name is sent or derived.
-  * A model id with characters outside [A-Za-z0-9._:[]/@-] is sent as "unknown"; of an AWS resource name only the last part is sent.
+  * The model id only when it is a public Claude or GPT model name (PUBLIC_MODEL below). Anything else is sent as "unknown": a
+    model's name can be text you or your company chose, such as a file path, an address, a deployment or a fine-tuned model.
   * A client code — ONLY when you turn client tagging on (CLAUDE_PLUGIN_OPTION_SEND_CLIENT, off by default) or pass
     --client (with tagging on). It is a code you chose (1-60 of A-Z a-z 0-9 _ -; never a client's name), taken from, in
     order: COST_OPTIMIZER_CLIENT, a `.cost-tag` file (line `client=CODE`, at most 1 KiB) in the session's working folder
@@ -52,7 +53,13 @@ except ImportError:   # usage_sync.py downloaded on its own: an API key from the
     co_auth = None
 
 FIELDS = ("input", "cache_write_5m", "cache_write_1h", "cache_write_unsplit", "cache_read", "output", "messages")
-MODEL_OK = re.compile(r"^[A-Za-z0-9._:\[\]/@-]{1,80}$")
+# The only model names that are sent: the vendors' own words, with a version, a date, a context size and (Claude) a cloud prefix.
+# No part of it takes free text. A new model family is "unknown" until it is added here.
+PUBLIC_MODEL = re.compile(
+    r"(?:(?:(?:us|eu|apac|au|jp|ca|global|us-gov)\.)?anthropic\.)?"
+    r"claude-(?:(?:opus|sonnet|haiku|fable|mythos)-[0-9]{1,2}(?:-[0-9]{1,2})?|3(?:-[0-9])?-(?:opus|sonnet|haiku))"
+    r"(?:[-@]20[0-9]{6})?(?:-v[0-9](?::[0-9])?)?(?:\[[0-9]m\])?"
+    r"|gpt-[0-9](?:\.[0-9])?(?:-(?:pro|mini|sol|terra|luna|astra))?(?:-20[0-9]{6}|-20[0-9]{2}-[0-9]{2}-[0-9]{2})?(?:\[[0-9]m\])?")
 KEY_OK = re.compile(r"^(co_live_[0-9a-f]{12}_[0-9a-f]{40}|co_oat_[A-Za-z0-9_-]{8,200})$")   # an API key or a sign-in access token
 DEFAULT_SERVER = "https://cost-optimizer.force-field.ai"
 BATCH = 150           # rows per request (the service accepts 200 and a 64 KiB body)
@@ -132,10 +139,11 @@ def read_messages(path: Path) -> dict[str, tuple[str, str, dict]]:
 
 
 def _model(v) -> str:
-    """The model id as sent. A cloud resource name (arn:...) carries an account number: only its last part is kept."""
+    """The model id as sent: a public model name, else "unknown". Of a cloud resource name (arn:...), which carries an
+    account number, only the last part is looked at."""
     if isinstance(v, str) and "arn:" in v.lower():
-        v = re.split(r"[:/]", v)[-1]
-    return v if isinstance(v, str) and MODEL_OK.fullmatch(v) else "unknown"
+        v = v.rsplit("/", 1)[-1]
+    return v if isinstance(v, str) and PUBLIC_MODEL.fullmatch(v) else "unknown"
 
 
 def session_of(path: Path) -> tuple[Path, str]:
