@@ -1,0 +1,53 @@
+# Uploads this repository's version to npm's holding area. It is not public until the owner
+# approves it on npmjs.com with their security key. No npm token is stored: npm trusts this file.
+# The npm setting names this file: renaming it breaks the link.
+name: npm-release
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version to upload; must equal the one in package.json"
+        required: true
+        type: string
+      upload:
+        description: "Off: only check. On: upload for the owner's approval"
+        type: boolean
+        default: false
+
+permissions: {}
+
+concurrency:
+  group: npm-release
+  cancel-in-progress: false
+
+jobs:
+  stage:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      id-token: write # lets npm check which repository and file is asking
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+          package-manager-cache: false
+      - run: npm install --global --ignore-scripts npm@12.2.3
+      - name: Check the version
+        env:
+          WANTED: ${{ inputs.version }}
+        run: |
+          actual=$(node -p "require('./package.json').version")
+          if [ "$actual" != "$WANTED" ]; then
+            echo "::error::package.json has $actual, not the version asked for"
+            exit 1
+          fi
+      - run: npm pack --dry-run --ignore-scripts
+      - name: Upload for approval
+        if: inputs.upload
+        run: npm stage publish --ignore-scripts

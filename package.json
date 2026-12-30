@@ -5,6 +5,10 @@
   "license": "MIT",
   "author": "Spin State Labs",
   "homepage": "https://cost-optimizer.force-field.ai",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SpinStateLabs/cost-optimizer-plugins.git"
+  },
   "type": "module",
   "keywords": [
     "pi-package"
